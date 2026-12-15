@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Chat image annotation",
+    "description": "Open draft images or chat-history images in a pageable lightbox and annotate them with a pen, ellipse, rectangle, arrow, or text. An annotated draft replaces the original at the same position; an annotated chat image is added to the composer draft. Source files are untouched.",
+    "detail": "docs/DETAIL.md"
+  }
+}

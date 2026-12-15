@@ -1,0 +1,59 @@
+{
+  "name": "@lang1073/dsh-image-annotate",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "在发送前对聊天草稿图片和聊天记录图片进行预览翻页、画圈、画箭头和文字标注。",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Lang1073/dsh-image-annotate.git"
+  },
+  "homepage": "https://github.com/Lang1073/dsh-image-annotate#readme",
+  "bugs": {
+    "url": "https://github.com/Lang1073/dsh-image-annotate/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "image-annotation",
+    "screenshot"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.1"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "assets",
+    "screenshots.json",
+    "icon.svg",
+    "preview.html",
+    "src",
+    "build.cjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

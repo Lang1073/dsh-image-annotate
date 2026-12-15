@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图片标注插件 · 预览</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(1200px 700px at 20% 0%, #24324d 0%, #10131b 55%, #0a0c11 100%);
+      color: #e9edf6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      font-size: 14px;
+      display: flex;
+      justify-content: center;
+      padding: 34px 18px 60px;
+    }
+    .pv-page { width: min(820px, 100%); }
+    .pv-title { font-size: 20px; font-weight: 700; margin: 0 0 6px; letter-spacing: .02em; }
+    .pv-sub { margin: 0 0 22px; color: rgba(255,255,255,.62); font-size: 12.5px; line-height: 1.7; }
+    .pv-tag {
+      display: inline-block; margin-right: 8px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(59,130,246,.18); border: 1px solid rgba(59,130,246,.45); color: #93c5fd; font-size: 11px;
+    }
+    .pv-chat {
+      padding: 16px 16px 14px;
+      border-radius: 24px;
+      background: rgba(28,31,40,.72);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 24px 70px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.06);
+      backdrop-filter: blur(10px);
+    }
+    .pv-rail { display: flex; gap: 10px; align-items: center; margin-bottom: 12px; flex-wrap: wrap; }
+    .pv-thumb {
+      position: relative; width: 72px; height: 72px; padding: 0; border-radius: 12px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.18); background: #1b1f29; cursor: pointer; flex: 0 0 auto;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .pv-thumb:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.55); }
+    .pv-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pv-badge {
+      position: absolute; right: 4px; bottom: 4px; min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 999px; background: rgba(0,0,0,.62); color: #fff; font-size: 10px; line-height: 16px; text-align: center;
+    }
+    .pv-input {
+      min-height: 66px; padding: 14px 14px; border-radius: 16px; border: 1px solid rgba(255,255,255,.09);
+      background: rgba(11,13,18,.55); color: rgba(255,255,255,.45); display: flex; align-items: center;
+    }
+    .pv-toolbar { display: flex; align-items: center; gap: 8px; margin-top: 10px; color: rgba(255,255,255,.55); font-size: 12px; }
+    .pv-dot { width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(255,255,255,.14); display: inline-flex; align-items: center; justify-content: center; background: rgba(255,255,255,.05); }
+    .pv-send { margin-left: auto; width: 30px; height: 30px; border-radius: 50%; background: #d7dbe6; color: #111; display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+    .pv-help { margin: 16px 2px 0; color: rgba(255,255,255,.65); font-size: 13px; line-height: 1.8; }
+    .pv-help b { color: #fff; }
+    .pv-status { margin: 10px 2px 0; color: #93c5fd; font-size: 12.5px; min-height: 18px; }
+    .pv-history {
+      margin-top: 18px; padding: 16px; border-radius: 20px;
+      background: rgba(22,25,33,.58); border: 1px solid rgba(255,255,255,.1);
+    }
+    .pv-history-title { font-size: 12px; color: rgba(255,255,255,.55); margin-bottom: 12px; }
+    .pv-msg { display: flex; gap: 10px; align-items: flex-start; }
+    .pv-avatar {
+      width: 28px; height: 28px; border-radius: 50%; flex: 0 0 auto;
+      background: #2f7cf6; color: #fff; font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pv-msg-text { color: rgba(255,255,255,.82); font-size: 13px; margin: 4px 0 10px; }
+    .pv-gallery { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pv-msg-thumb {
+      padding: 0; border-radius: 12px; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(255,255,255,.16); background: #151922; width: 168px; height: 112px;
+      transition: transform .12s ease, border-color .12s ease;
+    }
+    .pv-msg-thumb:hover { transform: translateY(-1px); border-color: rgba(255,255,255,.55); }
+    .pv-msg-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .pv-reset {
+      margin-top: 14px; padding: 7px 14px; border-radius: 10px; font: inherit; font-size: 12.5px; cursor: pointer;
+      color: #e9edf6; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    }
+    .pv-reset:hover { background: rgba(255,255,255,.15); }
+  </style>
+</head>
+<body>
+  <div class="pv-page">
+    <h1 class="pv-title">图片标注插件 · 界面预览</h1>
+    <p class="pv-sub">
+      <span class="pv-tag">独立预览</span>
+      这个页面只是预览效果，不会修改你的 DSH 或附件栏。确认满意后我再把它装进 DSH 真正使用。
+    </p>
+    <div class="pv-chat">
+      <div class="pv-rail" id="rail" aria-label="草稿图片缩略图"></div>
+      <div class="pv-input">给 AI 发消息…（示例输入框）</div>
+      <div class="pv-toolbar">
+        <span class="pv-dot">＋</span>
+        <span class="pv-dot">◎</span>
+        <span>示例聊天输入框（美化样式以你实际 DSH 为准）</span>
+        <span class="pv-send">↑</span>
+      </div>
+    </div>
+    <p class="pv-help">
+      用法：<b>点任意缩略图</b>打开带翻页的大图预览 → 点右上角 <b>「标注」</b> → 选工具/颜色/粗细，在图上画或加文字 →
+      点 <b>「完成」</b> 后新图会替换回原来那一张的位置。下面的<b>聊天记录图片</b>也能这样点开标注，完成后会作为新草稿加入上方输入框。
+      点 <b>「取消」</b> 不保存；<b>Esc</b> 关闭预览；<b>← / →</b> 翻页。
+    </p>
+    <div class="pv-status" id="status"></div>
+    <button type="button" class="pv-reset" id="reset">重置示例图片</button>
+    <div class="pv-history">
+      <div class="pv-history-title">聊天记录里的图片（模拟 DSH 发给你的消息）</div>
+      <div class="pv-msg">
+        <div class="pv-avatar">DSH</div>
+        <div>
+          <div class="pv-msg-text">这是我在另一个会话里发给你的图片，点开可以翻页和标注；标注完成后会加入上方输入框草稿。</div>
+          <div class="pv-gallery" id="msg-gallery"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="src/annotator-core.js"></script>
+  <script src="src/preview.js"></script>
+</body>
+</html>
